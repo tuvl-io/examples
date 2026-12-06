@@ -1,5 +1,5 @@
 version = 1
-revision = 2
+revision = 5
 requires-python = ">=3.13, <3.15"
 resolution-markers = [
     "python_full_version >= '3.14'",
@@ -1435,7 +1435,7 @@ wheels = [
 
 [[package]]
 name = "tuvl"
-version = "2.0.1"
+version = "2.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "asyncpg" },
@@ -1463,35 +1463,35 @@ dependencies = [
     { name = "typer" },
     { name = "uvicorn", extra = ["standard"] },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b2/79/c3bf187a9d9631c5bc9c496a601f2e4757f2a5f17ec4b80a0b389e4e9e96/tuvl-2.0.1.tar.gz", hash = "sha256:d0f4d46318b11cf28d5ac94d64093c1d384467f577acbb2f13d3b42dc9f97988", size = 5806184, upload-time = "2026-11-02T10:49:44.39Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/af/45/388b19057269c119c0816a257eaa5f869e996d6c171da617fa6d45921de9/tuvl-2.1.1.tar.gz", hash = "sha256:9b2803463929a4735e642e68dde2ec14641310e6d2fa96d991d7054a75be55e9", size = 5369569, upload-time = "2026-11-28T22:44:32.785Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/0f/ed/52a03b33247d083e96aef36873b68075d35b77d8b781befd693e89167caa/tuvl-2.0.1-py3-none-any.whl", hash = "sha256:d97d3e6cd14c1802823a8710e0a4c2e79b851ee384c0a79a141e768513cc4408", size = 780158, upload-time = "2026-11-02T10:49:42.386Z" },
+    { url = "https://files.pythonhosted.org/packages/b3/00/80ed2c41efb83798e928883219fe0bb92a2685075deefe3acc0b6d0daf34/tuvl-2.1.1-py3-none-any.whl", hash = "sha256:90347d35346c8747bdc3d5bad62a83c6808ed765f81f3f985350fa187a78a3fa", size = 466610, upload-time = "2026-11-28T22:44:31.092Z" },
 ]
 
 [package.optional-dependencies]
 standard = [
-    { name = "aiosqlite" },
-    { name = "libcst" },
     { name = "mcp" },
     { name = "opentelemetry-exporter-otlp-proto-grpc" },
     { name = "pgvector" },
-    { name = "pypdf" },
     { name = "redis" },
-    { name = "ruff" },
-    { name = "textual" },
     { name = "tuvl-insight" },
 ]
 
 [[package]]
 name = "tuvl-insight"
-version = "2.0.1"
+version = "2.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
+    { name = "aiosqlite" },
+    { name = "libcst" },
+    { name = "pypdf" },
+    { name = "ruff" },
+    { name = "textual" },
     { name = "tuvl" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9b/5d/0e3dd61147aaa2497f0a58786a8ccbcf3c32d5f49ca2d1655c2caa5df724/tuvl_insight-2.0.1.tar.gz", hash = "sha256:7e325f13a0da76e153a2a61672736bccb1600ebb3cdee904883c028f7d5a796b", size = 851191, upload-time = "2026-11-02T10:50:02.131Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2a/5e/439a571de38e561674f02364c593812747819e5dd647df1af685a4f94480/tuvl_insight-2.1.1.tar.gz", hash = "sha256:9bebafc71cccf1640f156c2df003a1f33f325f9ef4b715f620230bd138244241", size = 1219505, upload-time = "2026-11-28T22:47:42.067Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1d/e3/33166ed326854fa419b2b224275528366a31552d87043359441404c85eaf/tuvl_insight-2.0.1-py3-none-any.whl", hash = "sha256:e71eea2d0ce337035c31be7307dc978e3740667fe9ed4412106a26523c037dc3", size = 879827, upload-time = "2026-11-02T10:50:00.54Z" },
+    { url = "https://files.pythonhosted.org/packages/a6/f6/4990128053fa3d919df8e980a53dd60a0240502dfa8f05fbea1ed49ebab8/tuvl_insight-2.1.1-py3-none-any.whl", hash = "sha256:afc231332ffb0467e5ea2e67f90153e4b71efc4f886eaafe4693478befa1c47b", size = 1327234, upload-time = "2026-11-28T22:47:40.723Z" },
 ]
 
 [[package]]
