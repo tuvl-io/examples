@@ -3,7 +3,7 @@ version: tuvl/v2
 metadata:
   name: prior-authorization-check
   spec: specs/prior-authorization-check.md
-  spec_hash: b449c2b5917d
+  spec_hash: 78282d8ac0d6
 spec:
   tasks:
   - id: T1
