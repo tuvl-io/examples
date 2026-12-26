@@ -71,7 +71,9 @@ details summary{cursor:pointer;color:var(--text-2);font-weight:500;margin-top:8p
 <main id="app"></main>
 
 <script>
-const API = (new URLSearchParams(location.search).get('api') || '').replace(/\/$/, '');
+// ?api= points the screens at a local backend. It is ignored anywhere else: a link must not move a sign-in to another server.
+const LOCAL = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+const API = ((LOCAL && new URLSearchParams(location.search).get('api')) || '').replace(/\/$/, '');
 const PROCEDURE = 'MRI-LUMBAR';
 const PEOPLE = [
   {email:'intake@demo.test', name:'Ines Intake', role:'Intake reviewer', blurb:'Submits requests and reads the audit trail.'},
