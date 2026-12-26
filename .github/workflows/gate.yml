@@ -36,7 +36,7 @@ jobs:
       run:
         working-directory: ${{ matrix.example }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v5
       - name: Install tuvl
         run: uv tool install --python 3.13 "$(sed -n 's/.*"\(tuvl\[standard\][^"]*\)".*/\1/p' pyproject.toml),<3"
@@ -92,7 +92,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Check the pushed commit came from develop
