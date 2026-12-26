@@ -11,6 +11,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, JsonValue
 
+from tuvl.contract.exact import JsonDecimal
+
 
 class AccountCredit(BaseModel):
     """Model AccountCredit (read)."""
@@ -19,7 +21,7 @@ class AccountCredit(BaseModel):
 
     id: UUID | None = None
     customer_id: str
-    amount: float
+    amount: JsonDecimal
     reason: str | None = None
     created_at: datetime | None = None
 

@@ -11,6 +11,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict
 
+from tuvl.contract.exact import JsonDecimal
+
 
 class Review(BaseModel):
     """Model Review (read)."""
@@ -21,7 +23,7 @@ class Review(BaseModel):
     text: str
     source: str | None = None
     sentiment: Literal["positive", "neutral", "negative"]
-    confidence: float
+    confidence: JsonDecimal
     created_at: datetime | None = None
 
 
