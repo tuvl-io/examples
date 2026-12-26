@@ -18,9 +18,9 @@ class Evaluation(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
     id: UUID | None = None
-    member_ref: str
+    member_ref: str | None = None
     procedure_code: str
-    policy_version_id: UUID | None = None
+    policy_version_id: UUID
     verdict: Literal["pass", "warn", "block"]
     status: Literal["final", "in_review", "upheld", "overridden"] | None = None
     report: JsonValue
@@ -33,9 +33,9 @@ class Evidence(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
     id: UUID | None = None
-    member_ref: str
+    member_ref: str | None = None
     kind: Literal["clinical_note", "lab_result", "imaging", "therapy_record"]
-    recorded_on: date | None = None
+    recorded_on: date
     summary: str | None = None
     attributes: JsonValue | None = None
     created_at: datetime | None = None
@@ -47,7 +47,7 @@ class Finding(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
     id: UUID | None = None
-    evaluation_id: UUID | None = None
+    evaluation_id: UUID
     rule_id: str
     outcome: Literal["met", "not_met", "missing_evidence"]
     severity: Literal["block", "warn"]

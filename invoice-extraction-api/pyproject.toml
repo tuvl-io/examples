@@ -17,7 +17,7 @@ readme = "README.md"
 requires-python = ">=3.13,<3.15"
 license = "Apache-2.0"
 dependencies = [
-    "tuvl>=2.0.1",
+    "tuvl==2.3.0b5",
 ]
 
 [project.urls]
@@ -29,7 +29,8 @@ dependencies = [
 [dependency-groups]
 # Development: uv injects the UI and tools automatically for local work
 dev = [
-    "tuvl[standard]>=2.0.1",
+    "tuvl[standard]==2.3.0b5",
+    "tuvl-insight==2.3.0b5",
 ]
 
 [tool.uv]
