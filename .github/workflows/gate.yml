@@ -37,7 +37,7 @@ jobs:
         working-directory: ${{ matrix.example }}
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v7
       - name: Install tuvl
         run: uv tool install --python 3.13 "$(sed -n 's/.*"\(tuvl\[standard\][^"]*\)".*/\1/p' pyproject.toml),<3"
       - name: Gate
