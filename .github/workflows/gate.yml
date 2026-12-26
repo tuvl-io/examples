@@ -1,7 +1,7 @@
 name: CI gate
 
 # Runs every example's tuvl CI gate offline (no database or model keys needed).
-# tuvl 2.0 comes from PyPI.
+# tuvl comes from PyPI, at the version each example's pyproject.toml asks for.
 # Work happens on develop; main only takes a pull request from develop.
 on:
   push:
@@ -39,7 +39,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
       - name: Install tuvl
-        run: uv tool install --python 3.13 "tuvl[standard]>=2.0.1,<3"
+        run: uv tool install --python 3.13 "$(sed -n 's/.*"\(tuvl\[standard\][^"]*\)".*/\1/p' pyproject.toml),<3"
       - name: Gate
         run: |
           tuvl lint spec
