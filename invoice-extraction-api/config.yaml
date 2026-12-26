@@ -10,3 +10,6 @@ dirs:
   datasources: datasources
   llms: llms
   agents: agents
+spec:
+  ui:
+    dir: ui
