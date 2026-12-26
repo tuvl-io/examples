@@ -54,5 +54,8 @@ tuvl ship --format bundle --sign-key <your Ed25519 key> --encrypt-to <the recipi
 signing in) and two stored invoices. It reads `TUVL_URL`, `TUVL_ADMIN_EMAIL` and `TUVL_ADMIN_PASSWORD`; its
 docstring says what the server has to expose while it runs.
 
+Every extraction is a model call, and the engine accepts request bodies up to 1 MiB. Where people you do not know
+can sign in, set `TUVL_MAX_BODY_BYTES=32768` when you deploy: a larger request is refused with 413.
+
 Open **Workflows** in Insight to see the graph, **Runs** to follow a run's journal, and pin a run
 as a test fixture.
