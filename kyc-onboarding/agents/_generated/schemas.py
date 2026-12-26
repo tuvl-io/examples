@@ -18,9 +18,9 @@ class Applicant(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
     id: UUID | None = None
-    full_name: str
+    full_name: str | None = None
     dob: date | None = None
-    national_id: str
+    national_id: str | None = None
     email: str
     country: Literal["us", "gb", "de", "in", "sg"]
     status: Literal["received", "investigating", "pending_review", "approved", "rejected"] | None = None

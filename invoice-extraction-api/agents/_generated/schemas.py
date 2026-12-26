@@ -11,6 +11,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, JsonValue
 
+from tuvl.contract.exact import JsonDecimal
+
 
 class InvoiceCreate(BaseModel):
     """Model Invoice (create)."""
@@ -21,9 +23,9 @@ class InvoiceCreate(BaseModel):
     invoice_number: str
     invoice_date: date | None = None
     currency: Literal["USD", "EUR", "GBP", "INR"]
-    subtotal: float
-    tax: float
-    total: float
+    subtotal: JsonDecimal
+    tax: JsonDecimal
+    total: JsonDecimal
     vendor_tax_id: str | None = None
     status: Literal["extracted", "rejected"]
     raw_text: str | None = None
@@ -39,9 +41,9 @@ class Invoice(BaseModel):
     invoice_number: str
     invoice_date: date | None = None
     currency: Literal["USD", "EUR", "GBP", "INR"]
-    subtotal: float
-    tax: float
-    total: float
+    subtotal: JsonDecimal
+    tax: JsonDecimal
+    total: JsonDecimal
     vendor_tax_id: str | None = None
     status: Literal["extracted", "rejected"]
     raw_text: str | None = None

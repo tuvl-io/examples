@@ -35,7 +35,7 @@ tuvl lint spec && tuvl lint project --strict && tuvl generate code --check && tu
 
 ## Run it
 
-Prerequisites: [tuvl](https://tuvl.dev/getting-started/installation/) 2.0, and PostgreSQL 15+ with a `tuvl_prior_auth`
+Prerequisites: [tuvl](https://tuvl.dev/getting-started/installation/) 2.3.0b5, and PostgreSQL 15+ with a `tuvl_prior_auth`
 database. No model key is needed.
 
 ```bash

@@ -25,8 +25,8 @@ tuvl lint spec && tuvl lint project --strict && tuvl generate code --check && tu
 
 ## Run it
 
-Prerequisites: [tuvl](https://tuvl.dev/getting-started/installation/) 2.0
-(`uv tool install "tuvl[standard]>=2.0.1"`), PostgreSQL 15+ with a `tuvl_invoices` database, and a model key
+Prerequisites: [tuvl](https://tuvl.dev/getting-started/installation/) 2.3.0b5
+(`uv tool install "tuvl[standard]==2.3.0b5"`), PostgreSQL 15+ with a `tuvl_invoices` database, and a model key
 (`GEMINI_API_KEY` by default — any `provider/model` that tuvl supports works; edit `llms/*.yaml`).
 
 ```bash
