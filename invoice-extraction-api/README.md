@@ -40,5 +40,19 @@ curl -s -X POST localhost:8885/api/invoices/extract -H 'content-type: applicatio
 # totals that don't add up → status "rejected"; text with no invoice → 422
 ```
 
+## The page
+
+`ui/` is one small page: pick or paste an invoice, extract it, and see the fields with exact amounts, plus what the
+account has extracted before. `config.yaml` names it (`spec.ui.dir`), so a bundle carries it and the engine serves
+it at `/`:
+
+```bash
+tuvl ship --format bundle --sign-key <your Ed25519 key> --encrypt-to <the recipient's public key>
+```
+
+`python scripts/seed_demo.py` creates the demo account (`finance@demo.test` / `demo-pass-1`, no rights beyond
+signing in) and two stored invoices. It reads `TUVL_URL`, `TUVL_ADMIN_EMAIL` and `TUVL_ADMIN_PASSWORD`; its
+docstring says what the server has to expose while it runs.
+
 Open **Workflows** in Insight to see the graph, **Runs** to follow a run's journal, and pin a run
 as a test fixture.
