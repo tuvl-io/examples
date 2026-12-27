@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Invoice extraction · a tuvl example</title>
+  <link rel="icon" type="image/svg+xml" href="feather.svg">
+  <link rel="preload" href="fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="app.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <header class="head">
+    <div class="wrap row">
+      <div class="brand"><img src="feather.svg" alt=""><span>Invoice extraction<span class="sub">tuvl example</span></span></div>
+      <span class="grow"></span>
+      <span id="who" class="small muted"></span>
+      <button class="btn sm hide" id="out" type="button">Sign out</button>
+      <button class="btn sm ghost" id="theme" type="button" aria-label="Toggle light or dark">◐</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="signin" class="hide">
+      <div class="card auth-card">
+        <h1>Sign in</h1>
+        <p class="muted">Paste an invoice, get it back as checked, structured data.</p>
+        <div class="callout bad hide" id="signin-error" role="alert"></div>
+        <form id="signin-form" class="stack-s">
+          <label class="field">Email<input name="email" type="email" required autocomplete="username" value="finance@demo.test"></label>
+          <label class="field">Password<input name="password" type="password" required autocomplete="current-password" value="demo-pass-1"></label>
+          <button class="btn primary" type="submit">Sign in</button>
+        </form>
+        <p class="small muted">The demo account is <span class="mono">finance@demo.test</span> with password <span class="mono">demo-pass-1</span>. All data here is demo data: do not paste a real invoice.</p>
+        <div class="auth-footer">Built on <a href="https://tuvl.io" target="_blank" rel="noopener noreferrer">tuvl.io</a></div>
+      </div>
+    </section>
+
+    <section id="app" class="hide">
+      <div class="page-head">
+        <div>
+          <h1>Extract an invoice</h1>
+          <p class="muted">A model reads the text. Plain code then checks that subtotal plus tax equals the total.</p>
+        </div>
+      </div>
+      <div class="cols">
+        <form id="extract-form" class="card card-pad stack-s">
+          <div class="row wrap gap-s" id="samples"><span class="small muted">Sample invoices:</span></div>
+          <label class="field" for="text">Invoice text</label>
+          <textarea id="text" spellcheck="false" maxlength="10000" placeholder="Paste the text of an invoice, or pick a sample."></textarea>
+          <div class="row"><button class="btn primary" id="go" type="submit">Extract</button><span class="small muted" id="busy" role="status"></span></div>
+        </form>
+        <div class="card" aria-live="polite">
+          <div class="card-head"><h2>Result</h2><span id="status"></span></div>
+          <div id="result"><div class="empty">Nothing extracted yet.</div></div>
+        </div>
+      </div>
+      <div class="card stored">
+        <div class="card-head"><h2>Stored results</h2><button class="btn sm" id="reload" type="button">Refresh</button></div>
+        <div id="stored"><div class="empty">Loading…</div></div>
+      </div>
+      <p class="small muted">Stored results lists what this account has extracted here. The vendor tax id is stored but never shown.</p>
+    </section>
+    <noscript>This page needs JavaScript.</noscript>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -25,8 +25,8 @@ tuvl lint spec && tuvl lint project --strict && tuvl generate code --check && tu
 
 ## Run it
 
-Prerequisites: [tuvl](https://tuvl.dev/getting-started/installation/) 2.3.0b5
-(`uv tool install "tuvl[standard]==2.3.0b5"`), PostgreSQL 15+ with a `tuvl_invoices` database, and a model key
+Prerequisites: [tuvl](https://tuvl.dev/getting-started/installation/) 2.3.0b7
+(`uv tool install "tuvl[standard]==2.3.0b7"`), PostgreSQL 15+ with a `tuvl_invoices` database, and a model key
 (`GEMINI_API_KEY` by default — any `provider/model` that tuvl supports works; edit `llms/*.yaml`).
 
 ```bash
@@ -39,6 +39,23 @@ curl -s -X POST localhost:8885/api/invoices/extract -H 'content-type: applicatio
   -d '{"raw_text": "ACME CORP\nInvoice #INV-1001\nDate: 2026-06-01\nSubtotal: 100.00 USD\nTax: 8.50 USD\nTotal: 108.50 USD\nTax ID: US-99-1234567"}'
 # totals that don't add up → status "rejected"; text with no invoice → 422
 ```
+
+## The page
+
+`ui/` is one small page: pick or paste an invoice, extract it, and see the fields with exact amounts, plus what the
+account has extracted before. `config.yaml` names it (`spec.ui.dir`), so a bundle carries it and the engine serves
+it at `/`:
+
+```bash
+tuvl ship --format bundle --sign-key <your Ed25519 key> --encrypt-to <the recipient's public key>
+```
+
+`python scripts/seed_demo.py` creates the demo account (`finance@demo.test` / `demo-pass-1`, no rights beyond
+signing in) and two stored invoices. It reads `TUVL_URL`, `TUVL_ADMIN_EMAIL` and `TUVL_ADMIN_PASSWORD`; its
+docstring says what the server has to expose while it runs.
+
+Every extraction is a model call, and the engine accepts request bodies up to 1 MiB. Where people you do not know
+can sign in, set `TUVL_MAX_BODY_BYTES=32768` when you deploy: a larger request is refused with 413.
 
 Open **Workflows** in Insight to see the graph, **Runs** to follow a run's journal, and pin a run
 as a test fixture.

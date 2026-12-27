@@ -35,7 +35,7 @@ tuvl lint spec && tuvl lint project --strict && tuvl generate code --check && tu
 
 ## Run it
 
-Prerequisites: [tuvl](https://tuvl.dev/getting-started/installation/) 2.3.0b5, and PostgreSQL 15+ with a `tuvl_prior_auth`
+Prerequisites: [tuvl](https://tuvl.dev/getting-started/installation/) 2.3.0b7, and PostgreSQL 15+ with a `tuvl_prior_auth`
 database. No model key is needed.
 
 ```bash
@@ -52,6 +52,10 @@ The three demo people (password `demo-pass-1`, throwaway data only):
 | `intake@demo.test` | `reviewers` | evaluate requests, read the audit trail |
 | `dr.chen@demo.test` | `clinical_reviewers` | decide blocked requests (not her own) |
 | `policy@demo.test` | `policy_admins` | publish coverage policies |
+
+`config.yaml` names `ui/` (`spec.ui.dir`), so `tuvl ship --format bundle` carries the screens and the engine serves
+them at `/`. Against a production server the seed script reads `TUVL_URL`, `TUVL_ADMIN_EMAIL` and
+`TUVL_ADMIN_PASSWORD`, and the server has to expose `iam` and `roles` while it runs. `?api=` works only on localhost.
 
 Try the scenarios on the Evaluate screen: a request that meets every rule passes, a missing clinical note warns, and
 too little therapy or an uncovered diagnosis is held for clinical review.

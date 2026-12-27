@@ -3,7 +3,9 @@
 Standard library only. Idempotent: run it again and nothing is duplicated.
 
     python scripts/seed_demo.py --url http://localhost:8897          # reads the dev key from .tuvl/.dev-session
-    python scripts/seed_demo.py --url https://host --token <iam:admin token>
+    TUVL_URL=https://host TUVL_ADMIN_EMAIL=... TUVL_ADMIN_PASSWORD=... python scripts/seed_demo.py
+
+A production server must expose `iam` and `roles` while this runs (TUVL_API_EXPOSE=auth,iam,roles).
 
 All data is synthetic. The demo users exist so the screens show three different people:
 an intake reviewer, a clinical reviewer, and a policy administrator.
@@ -12,10 +14,13 @@ an intake reviewer, a clinical reviewer, and a policy administrator.
 from __future__ import annotations
 
 import argparse
+import base64
 import json
+import os
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -23,7 +28,7 @@ PASSWORD = "demo-pass-1"  # demo only: these users exist in a throwaway sandbox
 ROLES = {
     "reviewers": ["reviewers", "evidence:read", "evaluation:read", "policyversion:read"],
     "clinical_reviewers": ["reviewers", "approvals:decide", "evidence:read", "evaluation:read", "policyversion:read", "runs:read"],
-    "policy_admins": ["policy_admins", "reviewers", "evidence:read", "evidence:write", "evidence:delete", "evaluation:read", "policyversion:read", "runs:read"],
+    "policy_admins": ["policy_admins", "reviewers", "evidence:read", "evaluation:read", "policyversion:read", "runs:read"],
 }
 USERS = [
     ("intake@demo.test", "Ines", "Intake", ["reviewers"]),
@@ -90,14 +95,31 @@ def wait_ready(base: str, seconds: int = 90) -> None:
     sys.exit(f"{base} did not become ready")
 
 
+def sign_in(base: str, email: str, password: str) -> str:
+    form = urllib.parse.urlencode({"username": email, "password": password}).encode()
+    try:
+        with urllib.request.urlopen(urllib.request.Request(base.rstrip("/") + "/auth/token", data=form), timeout=30) as resp:
+            return json.loads(resp.read())["access_token"]
+    except urllib.error.HTTPError as err:
+        sys.exit(f"sign-in of {email} failed: {err.code}")
+
+
+def jwt_scopes(token: str) -> list[str]:
+    part = token.split(".")[1]
+    return json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4))).get("scopes", [])
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--url", default="http://localhost:8000")
-    ap.add_argument("--token", help="an iam:admin token; default: the dev key in .tuvl/.dev-session")
+    ap.add_argument("--url", default=os.environ.get("TUVL_URL", "http://localhost:8000"))
+    ap.add_argument("--token", default=os.environ.get("TUVL_ADMIN_TOKEN"), help="an iam:admin token; default: see above")
     ap.add_argument("--project-dir", default=str(Path(__file__).resolve().parent.parent))
     args = ap.parse_args()
     wait_ready(args.url)
     token = args.token
+    email, password = os.environ.get("TUVL_ADMIN_EMAIL"), os.environ.get("TUVL_ADMIN_PASSWORD")
+    if not token and email and password:
+        token = sign_in(args.url, email, password)
     if not token:
         session = Path(args.project_dir) / ".tuvl" / ".dev-session"
         for _ in range(60):  # the dev server writes it a moment after it starts
@@ -107,7 +129,9 @@ def main() -> None:
         token = json.loads(session.read_text())["key"]
     api = Api(args.url, token)
 
-    _, roles = api.call("GET", "/auth/admin/roles")
+    code, roles = api.call("GET", "/auth/admin/roles")
+    if code != 200:
+        sys.exit(f"cannot list roles ({code}): expose iam and roles while seeding, and use an administrator")
     by_name = {r["name"]: r for r in roles or []}
     for name, scopes in ROLES.items():
         if name not in by_name:
@@ -118,15 +142,21 @@ def main() -> None:
         else:
             api.call("PATCH", f"/auth/admin/roles/{by_name[name]['id']}/scopes", {"scopes": scopes})
     _, users = api.call("GET", "/auth/admin/users")
-    have = {u["email"] for u in users or []}
+    have = {u["email"]: u for u in users or []}
     for email, first, last, role_names in USERS:
-        if email not in have:
+        user = have.get(email)
+        if user is None:
             code, user = api.call("POST", "/auth/admin/users",
                                   {"email": email, "first_name": first, "last_name": last, "password": PASSWORD})
             if code not in (200, 201):
                 sys.exit(f"user {email}: {code} {user}")
-            for role in role_names:
-                api.call("POST", f"/auth/admin/users/{user['id']}/roles/{by_name[role]['id']}")
+        for role in role_names:  # repeated on every run, so a half-made account is completed
+            code, body = api.call("POST", f"/auth/admin/users/{user['id']}/roles/{by_name[role]['id']}")
+            if code not in (200, 201, 204, 409):
+                sys.exit(f"role {role} for {email}: {code} {body}")
+        held = jwt_scopes(sign_in(args.url, email, PASSWORD))
+        if any(s.startswith("iam:") for s in held):
+            sys.exit(f"{email} is a public demo account and must not hold {held}")
     print(f"users ready (password for all: {PASSWORD})")
 
     code, active = api.call("GET", "/models/policyversion/?filter[procedure_code]=MRI-LUMBAR&filter[status]=active")

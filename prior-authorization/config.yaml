@@ -1,0 +1,6 @@
+kind: ProjectConfig
+metadata:
+  name: prior-authorization
+spec:
+  ui:
+    dir: ui
